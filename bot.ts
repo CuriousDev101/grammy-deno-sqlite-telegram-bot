@@ -19,6 +19,10 @@ bot.command("db", (ctx) => {
 });
 
 bot.command("users", (ctx) => {
-	const str = getAllUsers()?.toString()!;
-	ctx.reply(str);
+	let msg = "";
+	const users = getAllUsers()!;
+	for (const user of users) {
+		msg += `- ${user.name}, ${user.telegramId}, ${user.phone} \n`;
+	}
+	ctx.reply(msg);
 });
