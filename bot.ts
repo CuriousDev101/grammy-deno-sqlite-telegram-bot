@@ -15,7 +15,8 @@ bot.command("db", (ctx) => {
 	const first_name = from.first_name;
 	const telegramId = from.id;
 	const info = createUser(fakeId, first_name, telegramId.toString());
-	console.log(info);
+	const msg = `${info?.name}, ${info?.telegramId}, ${info?.phone}`;
+	ctx.reply(msg);
 });
 
 bot.command("users", (ctx) => {
