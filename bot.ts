@@ -1,6 +1,6 @@
 import { Bot } from "https://deno.land/x/grammy@v1.39.2/mod.ts";
 import "jsr:@std/dotenv/load";
-import { createUser } from "./controllers/user.controller.ts";
+import { createUser, getAllUsers } from "./controllers/user.controller.ts";
 import { initDb } from "./config/db.ts";
 
 export const bot = new Bot(Deno.env.get("BOT_TOKEN") || "");
@@ -16,4 +16,9 @@ bot.command("db", (ctx) => {
 	const telegramId = from.id;
 	const info = createUser(fakeId, first_name, telegramId.toString());
 	console.log(info);
+});
+
+bot.command("users", (ctx) => {
+	const str = getAllUsers()?.toString()!;
+	ctx.reply(str);
 });
