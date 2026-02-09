@@ -17,3 +17,8 @@ export const getUserById = (id: number): User | undefined => {
 	const stmt = db.prepare("SELECT * FROM users WHERE id = ?");
 	return stmt.get(id) as User | undefined;
 };
+
+export const getAllUsers = (): User[] | undefined => {
+	const stmt = db.prepare("SELECT * FROM users ");
+	return stmt.all() as User[] | undefined;
+};
