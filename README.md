@@ -9,8 +9,19 @@
    (replacing `<...>` with respective values). To do that, you can open the
    request URL in your browser:
 
+setWebhook:
 ```text
-https://api.telegram.org/bot<BOT_TOKEN>/setWebhook?url=https://<PROJECT_NAME>.deno.dev/<BOT_TOKEN>
+https://api.telegram.org/bot<BOT_TOKEN>/setWebhook?url=https://<PROJECT_NAME>.deno.dev/
+```
+
+getWebhookInfo:
+```text
+https://api.telegram.org/bot<BOT_TOKEN>/getWebhookInfo
+``` 
+
+deleteWebhook:
+```text
+https://api.telegram.org/bot<BOT_TOKEN>/deleteWebhook
 ```
 
 ### Deploying with GitHub (easy)
