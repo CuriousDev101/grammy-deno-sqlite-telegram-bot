@@ -1,0 +1,19 @@
+import { Bot } from "https://deno.land/x/grammy@v1.39.2/mod.ts";
+import "jsr:@std/dotenv/load";
+import { createUser } from "./controllers/user.controller.ts";
+import { initDb } from "./config/db.ts";
+
+export const bot = new Bot(Deno.env.get("BOT_TOKEN") || "");
+
+initDb();
+
+bot.command("start", (ctx) => ctx.reply("Hello! 👋"));
+bot.command("ping", (ctx) => ctx.reply(`Pong! ${new Date()} ${Date.now()}`));
+bot.command("db", (ctx) => {
+	const from = ctx.message?.from!;
+	const fakeId = Math.floor(Math.random() * 100000);
+	const first_name = from.first_name;
+	const telegramId = from.id;
+	const info = createUser(fakeId, first_name, telegramId.toString());
+	console.log(info);
+});
